@@ -1,10 +1,9 @@
-// ---------- Dəyişənlər (Həftə 1) ----------
+//Dəyişənlər
 let products = [];
 let cart = [];
 const PAGE_SIZE = 9;
 let currentPage = 1;
-
-// ---------- DOM (Həftə 6) ----------
+//DOM
 const productList = document.querySelector("#product-list");
 const pagination = document.querySelector("#pagination");
 const cartCount = document.querySelector("#cart-count");
@@ -17,7 +16,6 @@ const modal = document.querySelector("#modal");
 const modalItems = document.querySelector("#modal-items");
 const modalTotal = document.querySelector("#modal-total");
 const newOrderBtn = document.querySelector("#new-order-btn");
-
 const paymentModal = document.querySelector("#payment-modal");
 const paymentForm = document.querySelector("#payment-form");
 const paymentTotal = document.querySelector("#payment-total");
@@ -26,8 +24,7 @@ const cardNumber = document.querySelector("#card-number");
 const cardExpiry = document.querySelector("#card-expiry");
 const cardCvv = document.querySelector("#card-cvv");
 const cancelPayment = document.querySelector("#cancel-payment");
-
-// ---------- Məhsulları yükləmək (Həftə 7) ----------
+//Məhsulları yükləmək
 async function loadProducts() {
   try {
     const response = await fetch("./data.json");
@@ -39,8 +36,7 @@ async function loadProducts() {
     console.error(error);
   }
 }
-
-// ---------- Köməkçi funksiyalar (Həftə 3, 4) ----------
+//Köməkçi funksiyalar
 function formatPrice(number) {
   return "$" + number.toFixed(2);
 }
@@ -59,8 +55,7 @@ function getImageHTML(product, className) {
   }
   return `<div class="${className} placeholder">${product.emoji}</div>`;
 }
-
-// ---------- Səbət əməliyyatları (Həftə 3, 4, 5) ----------
+//Səbət əməliyyatları
 function addToCart(index) {
   const product = products[index];
   const existing = findInCart(product.name);
@@ -98,8 +93,7 @@ function updateUI() {
   renderProducts();
   renderCart();
 }
-
-// ---------- Məhsulları göstərmək (Həftə 2, 6) ----------
+//Məhsulları göstərmək
 function renderProducts() {
   productList.innerHTML = "";
   const start = (currentPage - 1) * PAGE_SIZE;
@@ -147,8 +141,7 @@ function renderProducts() {
 
   renderPagination();
 }
-
-// ---------- Səbəti göstərmək ----------
+//Səbəti göstərmək
 function renderCart() {
   cartCount.textContent = getCount();
 
@@ -181,8 +174,7 @@ function renderCart() {
 
   cartTotal.textContent = formatPrice(getTotal());
 }
-
-// ---------- ‹ 1 2 3 › ----------
+//‹ 1 2 3 ›
 function renderPagination() {
   const totalPages = Math.ceil(products.length / PAGE_SIZE);
   pagination.innerHTML = "";
@@ -207,8 +199,7 @@ function renderPagination() {
   }
   pagination.appendChild(createButton("›", currentPage + 1, currentPage === totalPages));
 }
-
-// ---------- Order Confirmed pəncərəsi ----------
+//Order Confirmed pəncərəsi
 function openModal() {
   modalItems.innerHTML = "";
   for (const item of cart) {
@@ -235,8 +226,7 @@ function startNewOrder() {
   modal.hidden = true;
   updateUI();
 }
-
-// ---------- Kart pəncərəsi ----------
+//Kart pəncərəsi
 function openPayment() {
   paymentTotal.textContent = formatPrice(getTotal());
   paymentModal.hidden = false;
@@ -303,7 +293,7 @@ paymentForm.addEventListener("submit", (event) => {
 });
 
 cancelPayment.addEventListener("click", closePayment);
-// ---------- Hadisələr (Həftə 6) ----------
+//Hadisələr
 productList.addEventListener("click", (event) => {
   const btn = event.target.closest("button");
   if (!btn) return;
@@ -324,6 +314,5 @@ cartItems.addEventListener("click", (event) => {
 
 confirmBtn.addEventListener("click", openPayment);
 newOrderBtn.addEventListener("click", startNewOrder);
-
-// ---------- Başlanğıc ----------
+//Başlanğıc
 loadProducts();
