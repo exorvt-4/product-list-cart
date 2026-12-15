@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Mercedes F1 Team Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <!-- Məhsullar -->
+    <section class="products">
+      <h1>Mercedes F1 Team Store</h1>
+      <div id="product-list" class="product-list"></div>
+      <nav id="pagination" class="pagination"></nav>
+    </section>
+
+    <!-- Səbət -->
+    <aside class="cart">
+      <h2>Your Cart (<span id="cart-count">0</span>)</h2>
+
+      <div id="cart-empty" class="cart-empty">
+        <img src="./assets/images/illustration-empty-cart.svg" alt="">
+        <p>Your added items will appear here</p>
+      </div>
+
+      <div id="cart-filled" class="cart-filled" hidden>
+        <ul id="cart-items" class="cart-items"></ul>
+        <div class="cart-total">
+          <span>Order Total</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
+        <p class="carbon">
+          <img src="./assets/images/icon-carbon-neutral.svg" alt="">
+          This is a <strong>carbon-neutral</strong> delivery
+        </p>
+        <button id="confirm-btn" class="btn">Confirm Order</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Kart məlumatları pəncərəsi -->
+  <div id="payment-modal" class="modal" hidden>
+    <form id="payment-form" class="modal-box payment" novalidate>
+      <h2>Payment</h2>
+      <p>Order total: <strong id="payment-total">$0.00</strong></p>
+
+      <label class="field">Cardholder name
+        <input id="card-name" type="text" placeholder="John Doe" autocomplete="off">
+        <small class="error" id="error-name"></small>
+      </label>
+
+      <label class="field">Card number
+        <input id="card-number" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="off">
+        <small class="error" id="error-number"></small>
+      </label>
+
+      <div class="row">
+        <label class="field">Expiry date
+          <input id="card-expiry" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="off">
+          <small class="error" id="error-expiry"></small>
+        </label>
+        <label class="field">CVV
+          <input id="card-cvv" type="password" inputmode="numeric" placeholder="123" autocomplete="off">
+          <small class="error" id="error-cvv"></small>
+        </label>
+      </div>
+
+      <button type="submit" class="btn">Pay</button>
+      <button type="button" id="cancel-payment" class="link-btn">Cancel</button>
+    </form>
+  </div>
+
+  <!-- Sifariş təsdiqi pəncərəsi -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <img src="./assets/images/icon-order-confirmed.svg" alt="">
+      <h2>Order Confirmed</h2>
+      <p>We hope you enjoy your food!</p>
+      <ul id="modal-items" class="modal-items"></ul>
+      <div class="cart-total">
+        <span>Order Total</span>
+        <strong id="modal-total">$0.00</strong>
+      </div>
+      <button id="new-order-btn" class="btn">Start New Order</button>
+    </div>
+  </div>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Kərim</a>.
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
