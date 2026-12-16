@@ -1,53 +1,53 @@
 //Dəyişənlər
-let products = [];
-let cart = [];
-const PAGE_SIZE = 9;
-let currentPage = 1;
+let products=[];
+let cart=[];
+const PAGE_SIZE=9;
+let currentPage=1;
 //DOM
-const productList = document.querySelector("#product-list");
-const pagination = document.querySelector("#pagination");
-const cartCount = document.querySelector("#cart-count");
-const cartEmpty = document.querySelector("#cart-empty");
-const cartFilled = document.querySelector("#cart-filled");
-const cartItems = document.querySelector("#cart-items");
-const cartTotal = document.querySelector("#cart-total");
-const confirmBtn = document.querySelector("#confirm-btn");
-const modal = document.querySelector("#modal");
-const modalItems = document.querySelector("#modal-items");
-const modalTotal = document.querySelector("#modal-total");
-const newOrderBtn = document.querySelector("#new-order-btn");
-const paymentModal = document.querySelector("#payment-modal");
-const paymentForm = document.querySelector("#payment-form");
-const paymentTotal = document.querySelector("#payment-total");
-const cardName = document.querySelector("#card-name");
-const cardNumber = document.querySelector("#card-number");
-const cardExpiry = document.querySelector("#card-expiry");
-const cardCvv = document.querySelector("#card-cvv");
-const cancelPayment = document.querySelector("#cancel-payment");
+const productList=document.querySelector("#product-list");
+const pagination=document.querySelector("#pagination");
+const cartCount=document.querySelector("#cart-count");
+const cartEmpty=document.querySelector("#cart-empty");
+const cartFilled=document.querySelector("#cart-filled");
+const cartItems=document.querySelector("#cart-items");
+const cartTotal=document.querySelector("#cart-total");
+const confirmBtn=document.querySelector("#confirm-btn");
+const modal=document.querySelector("#modal");
+const modalItems=document.querySelector("#modal-items");
+const modalTotal=document.querySelector("#modal-total");
+const newOrderBtn=document.querySelector("#new-order-btn");
+const paymentModal=document.querySelector("#payment-modal");
+const paymentForm=document.querySelector("#payment-form");
+const paymentTotal=document.querySelector("#payment-total");
+const cardName=document.querySelector("#card-name");
+const cardNumber=document.querySelector("#card-number");
+const cardExpiry=document.querySelector("#card-expiry");
+const cardCvv=document.querySelector("#card-cvv");
+const cancelPayment=document.querySelector("#cancel-payment");
 //Məhsulları yükləmək
 async function loadProducts() {
   try {
-    const response = await fetch("./data.json");
+    const response=await fetch("./data.json");
     if (!response.ok) throw new Error("data.json tapılmadı");
-    products = await response.json();
+    products=await response.json();
     updateUI();
   } catch (error) {
-    productList.textContent = "Məhsullar yüklənmədi: " + error.message;
+    productList.textContent="Məhsullar yüklənmədi: "+error.message;
     console.error(error);
   }
 }
 //Köməkçi funksiyalar
 function formatPrice(number) {
-  return "$" + number.toFixed(2);
+  return "$"+number.toFixed(2);
 }
 function findInCart(name) {
-  return cart.find((item) => item.name === name);
+  return cart.find((item)=>item.name===name);
 }
 function getTotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  return cart.reduce((sum, item)=>sum+item.price*item.quantity, 0);
 }
 function getCount() {
-  return cart.reduce((sum, item) => sum + item.quantity, 0);
+  return cart.reduce((sum, item)=>sum+item.quantity, 0);
 }
 function getImageHTML(product, className) {
   if (product.image) {
@@ -57,8 +57,8 @@ function getImageHTML(product, className) {
 }
 //Səbət əməliyyatları
 function addToCart(index) {
-  const product = products[index];
-  const existing = findInCart(product.name);
+  const product=products[index];
+  const existing=findInCart(product.name);
   if (existing) {
     existing.quantity++;
   } else {
@@ -74,10 +74,10 @@ function addToCart(index) {
 }
 
 function changeQuantity(name, change) {
-  const item = findInCart(name);
+  const item=findInCart(name);
   if (!item) return;
-  item.quantity += change;
-  if (item.quantity <= 0) {
+  item.quantity+=change;
+  if (item.quantity<=0) {
     removeFromCart(name);
   } else {
     updateUI();
@@ -85,7 +85,7 @@ function changeQuantity(name, change) {
 }
 
 function removeFromCart(name) {
-  cart = cart.filter((item) => item.name !== name);
+  cart=cart.filter((item)=>item.name !== name);
   updateUI();
 }
 
@@ -95,21 +95,21 @@ function updateUI() {
 }
 //Məhsulları göstərmək
 function renderProducts() {
-  productList.innerHTML = "";
-  const start = (currentPage - 1) * PAGE_SIZE;
-  const pageItems = products.slice(start, start + PAGE_SIZE);
+  productList.innerHTML="";
+  const start=(currentPage-1)*PAGE_SIZE;
+  const pageItems=products.slice(start, start+PAGE_SIZE);
 
-  pageItems.forEach((product, i) => {
-    const index = start + i;
-    const inCart = findInCart(product.name);
+  pageItems.forEach((product, i)=>{
+    const index=start+i;
+    const inCart=findInCart(product.name);
 
-    const card = document.createElement("article");
-    card.className = "product";
+    const card=document.createElement("article");
+    card.className="product";
     if (inCart) card.classList.add("selected");
 
     let controls;
     if (inCart) {
-      controls = `
+      controls=`
         <div class="qty">
           <button class="qty-btn" data-action="dec" data-index="${index}">
             <img src="./assets/images/icon-decrement-quantity.svg" alt="azalt">
@@ -120,14 +120,14 @@ function renderProducts() {
           </button>
         </div>`;
     } else {
-      controls = `
+      controls=`
         <button class="add-btn" data-action="add" data-index="${index}">
           <img src="./assets/images/icon-add-to-cart.svg" alt="">
           Add to Cart
         </button>`;
     }
 
-    card.innerHTML = `
+    card.innerHTML=`
       <div class="product-media">
         ${getImageHTML(product, "product-img")}
         ${controls}
@@ -143,22 +143,22 @@ function renderProducts() {
 }
 //Səbəti göstərmək
 function renderCart() {
-  cartCount.textContent = getCount();
+  cartCount.textContent=getCount();
 
-  if (cart.length === 0) {
-    cartEmpty.hidden = false;
-    cartFilled.hidden = true;
+  if (cart.length===0) {
+    cartEmpty.hidden=false;
+    cartFilled.hidden=true;
     return;
   }
 
-  cartEmpty.hidden = true;
-  cartFilled.hidden = false;
-  cartItems.innerHTML = "";
+  cartEmpty.hidden=true;
+  cartFilled.hidden=false;
+  cartItems.innerHTML="";
 
   for (const item of cart) {
-    const li = document.createElement("li");
-    li.className = "cart-item";
-    li.innerHTML = `
+    const li=document.createElement("li");
+    li.className="cart-item";
+    li.innerHTML=`
       <div>
         <p class="cart-item-name">${item.name}</p>
         <span class="qty-x">${item.quantity}x</span>
@@ -172,40 +172,40 @@ function renderCart() {
     cartItems.appendChild(li);
   }
 
-  cartTotal.textContent = formatPrice(getTotal());
+  cartTotal.textContent=formatPrice(getTotal());
 }
 //‹ 1 2 3 ›
 function renderPagination() {
-  const totalPages = Math.ceil(products.length / PAGE_SIZE);
-  pagination.innerHTML = "";
+  const totalPages=Math.ceil(products.length / PAGE_SIZE);
+  pagination.innerHTML="";
 
-  function createButton(text, page, disabled = false, active = false) {
-    const btn = document.createElement("button");
-    btn.textContent = text;
-    btn.className = "page-btn";
-    btn.disabled = disabled;
+  function createButton(text, page, disabled=false, active=false) {
+    const btn=document.createElement("button");
+    btn.textContent=text;
+    btn.className="page-btn";
+    btn.disabled=disabled;
     if (active) btn.classList.add("active");
-    btn.addEventListener("click", () => {
-      currentPage = page;
+    btn.addEventListener("click", ()=>{
+      currentPage=page;
       renderProducts();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     return btn;
   }
 
-  pagination.appendChild(createButton("‹", currentPage - 1, currentPage === 1));
+  pagination.appendChild(createButton("‹", currentPage-1, currentPage===1));
   for (let page = 1; page <= totalPages; page++) {
-    pagination.appendChild(createButton(page, page, false, page === currentPage));
+    pagination.appendChild(createButton(page, page, false, page===currentPage));
   }
-  pagination.appendChild(createButton("›", currentPage + 1, currentPage === totalPages));
+  pagination.appendChild(createButton("›", currentPage+1, currentPage===totalPages));
 }
 //Order Confirmed pəncərəsi
 function openModal() {
-  modalItems.innerHTML = "";
+  modalItems.innerHTML="";
   for (const item of cart) {
-    const li = document.createElement("li");
-    li.className = "modal-item";
-    li.innerHTML = `
+    const li=document.createElement("li");
+    li.className="modal-item";
+    li.innerHTML=`
       ${getImageHTML(item, "thumb")}
       <div class="info">
         <p class="name">${item.name}</p>
@@ -216,76 +216,76 @@ function openModal() {
     `;
     modalItems.appendChild(li);
   }
-  modalTotal.textContent = formatPrice(getTotal());
-  modal.hidden = false;
+  modalTotal.textContent=formatPrice(getTotal());
+  modal.hidden=false;
 }
 
 function startNewOrder() {
-  cart = [];
-  currentPage = 1;
-  modal.hidden = true;
+  cart=[];
+  currentPage=1;
+  modal.hidden=true;
   updateUI();
 }
 //Kart pəncərəsi
 function openPayment() {
-  paymentTotal.textContent = formatPrice(getTotal());
-  paymentModal.hidden = false;
+  paymentTotal.textContent=formatPrice(getTotal());
+  paymentModal.hidden=false;
   cardName.focus();
 }
 
 function clearErrors() {
   for (const id of ["name", "number", "expiry", "cvv"]) {
-    document.querySelector("#error-" + id).textContent = "";
+    document.querySelector("#error-"+id).textContent="";
   }
 }
 
 function closePayment() {
-  paymentModal.hidden = true;
+  paymentModal.hidden=true;
   paymentForm.reset();
   clearErrors();
 }
 
-cardNumber.addEventListener("input", () => {
-  const digits = cardNumber.value.replace(/\D/g, "").slice(0, 16);
-  cardNumber.value = digits.replace(/(.{4})/g, "$1 ").trim();
+cardNumber.addEventListener("input", ()=>{
+  const digits=cardNumber.value.replace(/\D/g, "").slice(0, 16);
+  cardNumber.value=digits.replace(/(.{4})/g, "$1 ").trim();
 });
 
-cardExpiry.addEventListener("input", () => {
-  let digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
-  if (digits.length >= 3) digits = digits.slice(0, 2) + "/" + digits.slice(2);
-  cardExpiry.value = digits;
+cardExpiry.addEventListener("input", ()=>{
+  let digits=cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+  if (digits.length>=3) digits=digits.slice(0, 2)+"/"+digits.slice(2);
+  cardExpiry.value=digits;
 });
 
-cardCvv.addEventListener("input", () => {
-  cardCvv.value = cardCvv.value.replace(/\D/g, "").slice(0, 3);
+cardCvv.addEventListener("input", ()=>{
+  cardCvv.value=cardCvv.value.replace(/\D/g, "").slice(0, 3);
 });
 
 function check(id, condition, message) {
-  document.querySelector("#error-" + id).textContent = condition ? "" : message;
+  document.querySelector("#error-"+id).textContent=condition ? "" : message;
   return condition;
 }
 
 function validateForm() {
-  const [mm, yy] = cardExpiry.value.split("/").map(Number);
-  const now = new Date();
-  const curYear = now.getFullYear() % 100;
-  const curMonth = now.getMonth() + 1;
+  const [mm, yy]=cardExpiry.value.split("/").map(Number);
+  const now=new Date();
+  const curYear=now.getFullYear() % 100;
+  const curMonth=now.getMonth() + 1;
 
-  const expiryOk =
-    cardExpiry.value.length === 5 &&
-    mm >= 1 && mm <= 12 &&
-    (yy > curYear || (yy === curYear && mm >= curMonth));
+  const expiryOk=
+    cardExpiry.value.length===5 &&
+    mm>=1 && mm<=12 &&
+    (yy>curYear || (yy===curYear && mm>=curMonth));
 
-  const results = [
-    check("name", cardName.value.trim().length >= 3, "Enter the name on the card"),
-    check("number", cardNumber.value.replace(/\s/g, "").length === 16, "Card number must be 16 digits"),
+  const results=[
+    check("name", cardName.value.trim().length>=3, "Enter the name on the card"),
+    check("number", cardNumber.value.replace(/\s/g, "").length===16, "Card number must be 16 digits"),
     check("expiry", expiryOk, "Enter a valid date (MM/YY)"),
-    check("cvv", cardCvv.value.length === 3, "CVV must be 3 digits"),
+    check("cvv", cardCvv.value.length===3, "CVV must be 3 digits"),
   ];
   return results.every(Boolean);
 }
 
-paymentForm.addEventListener("submit", (event) => {
+paymentForm.addEventListener("submit", (event)=>{
   event.preventDefault();
   if (!validateForm()) return;
   closePayment();
@@ -294,7 +294,7 @@ paymentForm.addEventListener("submit", (event) => {
 
 cancelPayment.addEventListener("click", closePayment);
 //Hadisələr
-productList.addEventListener("click", (event) => {
+productList.addEventListener("click", (event)=>{
   const btn = event.target.closest("button");
   if (!btn) return;
 
@@ -314,5 +314,6 @@ cartItems.addEventListener("click", (event) => {
 
 confirmBtn.addEventListener("click", openPayment);
 newOrderBtn.addEventListener("click", startNewOrder);
+
 //Başlanğıc
 loadProducts();
